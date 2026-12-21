@@ -6,6 +6,7 @@ import { AlertTriangle, CheckCircle2, Clock3, Database, HelpCircle, Shield, Shie
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SubmitLeasePanel } from "@/components/submit-lease-panel";
 import type { MetricsSnapshot, OpsCounters } from "@/lib/observability/metrics";
 
 type BlocklistHealth = {
@@ -334,6 +335,8 @@ export function OpsDashboard({ initialMetrics }: { initialMetrics?: MetricsRespo
           <code className="font-mono">GET /api/metrics</code>. Empty snapshot reads as zeroes.
         </p>
       </section>
+
+      <SubmitLeasePanel />
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card>

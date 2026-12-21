@@ -67,4 +67,29 @@ describe("ActivityTimeline", () => {
     expect(html).toContain("Invalid timestamp");
     expect(html).toContain("<time>Invalid timestamp</time>");
   });
+
+  it("exposes a deep-link control for every decision in the full timeline", () => {
+    const html = renderToStaticMarkup(createElement(ActivityTimeline, { entries: [entry] }));
+
+    expect(html).toContain('data-testid="audit-entry-select-audit-1"');
+    expect(html).toContain('aria-pressed="false"');
+    expect(html).toContain("View decision");
+  });
+
+  it("keeps the compact timeline free of deep-link controls", () => {
+    const html = renderToStaticMarkup(
+      createElement(ActivityTimeline, { entries: [entry], compact: true })
+    );
+
+    expect(html).toContain("Research payout");
+    expect(html).not.toContain("audit-entry-select");
+    expect(html).not.toContain("View decision");
+  });
+
+  it("does not render a selection panel before the client reads the URL", () => {
+    const html = renderToStaticMarkup(createElement(ActivityTimeline, { entries: [entry] }));
+
+    expect(html).not.toContain("Loading decision");
+    expect(html).not.toContain("This decision is no longer available.");
+  });
 });
