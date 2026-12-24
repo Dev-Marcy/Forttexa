@@ -68,6 +68,23 @@ describe("ActivityTimeline", () => {
     expect(html).toContain("<time>Invalid timestamp</time>");
   });
 
+  it("offers a Testnet status check only for entries with a transaction reference", () => {
+    const withTransaction: AuditEntry = {
+      ...entry,
+      id: "audit-with-tx",
+      stellarTxHash: "c".repeat(64),
+    };
+
+    const withHash = renderToStaticMarkup(createElement(ActivityTimeline, { entries: [withTransaction] }));
+    expect(withHash).toContain("Check Testnet status");
+    expect(withHash).toContain('data-reconciliation-entry="audit-with-tx"');
+    expect(withHash).toContain('data-reconciliation-state="idle"');
+
+    const withoutHash = renderToStaticMarkup(createElement(ActivityTimeline, { entries: [entry] }));
+    expect(withoutHash).not.toContain("Check Testnet status");
+    expect(withoutHash).not.toContain("data-reconciliation-entry");
+  });
+
   it("exposes a deep-link control for every decision in the full timeline", () => {
     const html = renderToStaticMarkup(createElement(ActivityTimeline, { entries: [entry] }));
 
